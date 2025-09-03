@@ -4,8 +4,10 @@ from custom_indicators import custom_indicators
 import sys
 import matplotlib.pyplot as plt
 from matplotlib.font_manager import FontProperties
+import matplotlib
 import os
 
+matplotlib.use('Agg')
 font_path = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 font_prop = FontProperties(fname=font_path)
 
