@@ -7,6 +7,7 @@ import os
 from plot_indicators import plot_indicators
 from matplotlib.font_manager import FontProperties
 from plot_indicators import plot_indicators
+from threading import Lock
 
 # ----------- 超参数配置区 -----------
 MAX_WORKERS = 8           # 线程数
@@ -45,6 +46,7 @@ def get_symbol(code):
     else:
         return None
 
+lock = Lock()
 def dip_buy_worker(code, board_name):
     symbol = get_symbol(code)
     if symbol is None:
@@ -54,14 +56,13 @@ def dip_buy_worker(code, board_name):
         if df is None or df.empty:
             print(f"{symbol} 的数据为空")
             return None
-        df['date'] = pd.to_datetime(df['date'])
-        df.set_index('date', inplace=True)
-        df = df[df.index >= START_DATE]
+        
         if df.empty or 'date' not in df.columns:
             return None
         df['date'] = pd.to_datetime(df['date'])
         df.set_index('date', inplace=True)
         df.rename(columns={'open':'open','close':'close','high':'high','low':'low','volume':'volume'}, inplace=True)
+        df = df[df.index >= START_DATE]
         indicators = custom_indicators(df)
         # 保存中间结果
         save_dir = f"{CACHE_DIR}/{board_name}"
@@ -76,8 +77,9 @@ def dip_buy_worker(code, board_name):
             end_date = indicators.index.max().strftime('%Y%m%d')
             buy_signals = indicators[indicators['dip_buy'] > DIP_BUY_THRESHOLD]
             # 生成图片
-            print(name)
-            plot_indicators(indicators, buy_signals, symbol, name, start_date, end_date)           
+            # print(name)
+            with lock:
+                plot_indicators(indicators, buy_signals, symbol, name, start_date, end_date)           
             return f"{code} {name}"
     except Exception as e:
         print(f"{board_name}: {code} 错误: {e}")
