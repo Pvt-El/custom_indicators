@@ -16,7 +16,7 @@ df = ak.stock_zh_a_daily(symbol=symbol)
 
 df['date'] = pd.to_datetime(df['date'])
 df.set_index('date', inplace=True)
-df = df[df.index >= '2024-09-03']
+df = df[df.index >= '2025-01-01']
 
 
 # 根据实际列名重命名
