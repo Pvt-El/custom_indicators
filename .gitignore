@@ -1,4 +1,7 @@
 /indicators_cache
+/stock_data
 /output
 /__pycache__
 custom_indicators_bak.py
+/logs
+/indicators_data
