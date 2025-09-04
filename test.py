@@ -2,8 +2,7 @@ import akshare as ak
 import pandas as pd
 from custom_indicators import custom_indicators
 import sys
-from plot_indicators import plot_indicators
-
+from ploty_indicators_ploty import plot_indicators_plotly
 # 获取个股数据（用 daily 替换 hist）
 if len(sys.argv) < 2:
     print("请在命令行输入股票代码，例如：python3 test.py sz002600")
@@ -37,4 +36,6 @@ stock_name = stock_info[stock_info['code'] == symbol[-6:]]['name'].values[0] if 
 start_date = result.index.min().strftime('%Y%m%d')
 end_date = result.index.max().strftime('%Y%m%d')
 
-plot_indicators(result, buy_signals, symbol, stock_name, start_date, end_date)
+fig = plot_indicators_plotly(result, buy_signals, symbol, stock_name, start_date, end_date)
+#fig.show()
+# plot_indicators(result, buy_signals, symbol, stock_name, start_date, end_date)
