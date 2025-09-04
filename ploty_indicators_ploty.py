@@ -188,8 +188,8 @@ def plot_indicators_plotly(result, buy_signals, symbol, stock_name, start_date, 
     html_path = os.path.join(img_dir, f"{symbol}_{start_date}_{end_date}_interactive.html")
     fig.write_html(html_path)
     
-    import webbrowser
-    webbrowser.open(f"file://{os.path.abspath(html_path)}")
+    # import webbrowser
+    # webbrowser.open(f"file://{os.path.abspath(html_path)}")
 
     # 可选：保存为静态图片
     # png_path = os.path.join(img_dir, f"{symbol}_{start_date}_{end_date}_all.png")
